@@ -121,35 +121,4 @@
   if (reducedMotion && obviateEmblem && typeof obviateEmblem.pauseAnimations === 'function') {
     obviateEmblem.pauseAnimations();
   }
-
-  // Browsers without CSS scroll timelines (Firefox) get the hare scroll progress from script
-  const hare = document.querySelector('.hare');
-  if (hare && !CSS.supports('animation-timeline: scroll()')) {
-    const mobile = window.matchMedia('(max-width: 1099.98px)');
-    let queued = false;
-
-    const update = () => {
-      queued = false;
-      const strip = parseFloat(getComputedStyle(hare).getPropertyValue('--hare-strip')) || 0;
-      // Mobile: progress over the banner collapse. Desktop: progress over the full page scroll.
-      const range = mobile.matches
-        ? hare.offsetHeight - strip
-        : document.documentElement.scrollHeight - window.innerHeight;
-      const p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
-      hare.style.setProperty('--hare-p', String(p));
-      // Same 2000px range as the hare-scroll animation in styles.css
-      hare.style.setProperty('--hare-s', String(Math.min(1, Math.max(0, window.scrollY / 2000))));
-    };
-
-    const requestUpdate = () => {
-      if (!queued) {
-        queued = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    update();
-  }
 })();
