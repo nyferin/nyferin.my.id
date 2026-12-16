@@ -1,0 +1,4 @@
+Contact: mailto:nyferin@proton.me
+Encryption: https://nyferin.my.id/pgp.asc
+Canonical: https://nyferin.my.id/.well-known/security.txt
+Expires: 2027-12-16T00:00:00.000Z
