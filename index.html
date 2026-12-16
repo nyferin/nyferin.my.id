@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nyferin — Self-proclaim Engineer</title>
-  <meta name="description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaim Engineer · Your friendly neighborhood IT Guy.">
-  <meta name="theme-color" content="#0a0b0c">
+  <title>Nyferin — Self-proclaimed Engineer</title>
+  <meta name="description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaimed Engineer · Your friendly neighborhood IT Guy.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a23" media="(prefers-color-scheme: dark)">
 
   <link rel="canonical" href="https://nyferin.my.id/">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:site_name" content="Nyferin">
-  <meta property="og:title" content="Nyferin — Self-proclaim Engineer">
-  <meta property="og:description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaim Engineer · Your friendly neighborhood IT Guy.">
+  <meta property="og:title" content="Nyferin — Self-proclaimed Engineer">
+  <meta property="og:description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaimed Engineer · Your friendly neighborhood IT Guy.">
   <meta property="og:type" content="profile">
   <meta property="profile:username" content="nyferin">
   <meta property="og:url" content="https://nyferin.my.id/">
@@ -23,8 +25,8 @@
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Nyferin avatar">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Nyferin — Self-proclaim Engineer">
-  <meta name="twitter:description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaim Engineer · Your friendly neighborhood IT Guy.">
+  <meta name="twitter:title" content="Nyferin — Self-proclaimed Engineer">
+  <meta name="twitter:description" content="Nyferin (nɪ.fɛ.rɪn) · Self-proclaimed Engineer · Your friendly neighborhood IT Guy.">
   <meta name="twitter:image" content="https://nyferin.my.id/hare.jpg">
   <meta name="twitter:image:alt" content="Nyferin avatar">
 
@@ -36,77 +38,31 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@400;600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <canvas id="dither-bg" class="dither-bg" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="hare">
+    <img src="./hare.webp" alt="Nyferin avatar" width="1000" height="1000" decoding="async" fetchpriority="high">
+  </div>
 
   <main class="container">
     <header class="profile-header">
-      <div class="avatar-frame">
-        <span class="corner-tl" aria-hidden="true"></span>
-        <span class="corner-tr" aria-hidden="true"></span>
-        <span class="corner-bl" aria-hidden="true"></span>
-        <span class="corner-br" aria-hidden="true"></span>
-
-        <div class="avatar-mask">
-          <img
-            src="./hare.webp"
-            alt="Nyferin avatar"
-            width="136"
-            height="136"
-            class="avatar-img"
-            decoding="async"
-          >
-        </div>
-
-        <button
-          type="button"
-          class="avatar-qr-btn"
-          data-open-qr
-          aria-label="Show profile QR code"
-          title="Show QR code"
-        >
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="3" y="14" width="7" height="7"></rect>
-            <path d="M14 14h3v3h-3z"></path>
-            <path d="M18 14h3"></path>
-            <path d="M14 21h3"></path>
-            <path d="M18 18h3v3h-3z"></path>
-          </svg>
-        </button>
+      <div class="profile-title">
+        <h1 class="profile-name">Nyferin</h1>
+        <p class="profile-ipa">/nɪ.fɛ.rɪn/</p>
       </div>
-
-      <h1 class="profile-name">Nyferin</h1>
-      <p class="profile-role">Self-proclaim Engineer</p>
-
-      <p class="profile-meta">
-        <span class="meta-item">nɪ.fɛ.rɪn</span>
-        <span class="meta-slash" aria-hidden="true">//</span>
-        <span class="meta-item">Earth, Solar System</span>
-      </p>
-
+      <p class="profile-role">Self-proclaimed Engineer</p>
+      <p class="profile-location">Earth, Solar System</p>
       <p class="profile-bio">Your friendly neighborhood IT Guy</p>
     </header>
 
-    <section class="section" aria-labelledby="featured-heading">
-      <div class="section-head">
-        <h2 id="featured-heading" class="section-label">FEATURED</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-      </div>
+    <section class="section" aria-labelledby="made-heading">
+      <h2 id="made-heading" class="section-title">Things I made</h2>
 
-      <a
-        class="featured-card"
-        href="https://obviate.my.id/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="featured-card" href="https://obviate.my.id/" target="_blank" rel="noopener noreferrer">
         <div class="obviate-preview" aria-hidden="true">
           <svg class="obviate-emblem" viewBox="0 0 100 100" width="92" height="92" xmlns="http://www.w3.org/2000/svg">
             <g
@@ -290,239 +246,70 @@
               </g>
             </g>
           </svg>
-          <span class="obviate-preview-tag">OBVIATE</span>
         </div>
-
         <div class="featured-body">
-          <div class="featured-top">
-            <span class="featured-eyebrow">MY LANDING PAGE</span>
-            <svg class="arrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M7 7h10v10"></path>
-            </svg>
-          </div>
-          <div class="featured-title">OBVIATE</div>
+          <span class="featured-title">OBVIATE</span>
+          <span class="featured-kind">My landing page</span>
           <p class="featured-sub">obviate.my.id — the new creation has come</p>
         </div>
       </a>
 
-      <div class="sub-links">
-        <a
-          class="sub-link"
-          href="https://obviate.my.id/blog/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="sub-link-text">
-            <span class="sub-link-label">BLOG</span>
-            <span class="sub-link-url">obviate.my.id/blog</span>
-          </div>
-          <svg class="arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M7 7h10v10"></path>
-          </svg>
-        </a>
-
-        <a
-          class="sub-link"
-          href="https://obviate.my.id/about/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="sub-link-text">
-            <span class="sub-link-label">ABOUT</span>
-            <span class="sub-link-url">obviate.my.id/about</span>
-          </div>
-          <svg class="arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M7 7h10v10"></path>
-          </svg>
-        </a>
-      </div>
+      <ul class="text-links">
+        <li><a class="text-link" href="https://obviate.my.id/blog/" target="_blank" rel="noopener noreferrer">Blog</a></li>
+        <li><a class="text-link" href="https://obviate.my.id/about/" target="_blank" rel="noopener noreferrer">About</a></li>
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="accounts-heading">
-      <div class="section-head">
-        <h2 id="accounts-heading" class="section-label">VERIFIED ACCOUNTS</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-      </div>
-
-      <div class="link-list">
-        <a
-          class="link-card"
-          href="https://github.com/nyferin"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <div class="link-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
-            </svg>
-          </div>
-          <div class="link-content">
-            <div class="link-title-row">
-              <span class="link-title">GitHub</span>
-              <span class="verified-tag">VERIFIED</span>
-            </div>
-            <span class="link-handle">github.com/nyferin</span>
-          </div>
-          <svg class="arrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M7 7h10v10"></path>
-          </svg>
-        </a>
-
-        <a
-          class="link-card"
-          href="https://social.gnuweeb.org/@nyferin"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <div class="link-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
-              <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424Zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.79h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253Z"></path>
-            </svg>
-          </div>
-          <div class="link-content">
-            <div class="link-title-row">
-              <span class="link-title">Mastodon</span>
-              <span class="verified-tag">VERIFIED</span>
-            </div>
-            <span class="link-handle">social.gnuweeb.org/@nyferin</span>
-          </div>
-          <svg class="arrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M7 7h10v10"></path>
-          </svg>
-        </a>
-      </div>
+      <h2 id="accounts-heading" class="section-title">Find me elsewhere</h2>
+      <ul class="account-list">
+        <li>
+          <a class="account" href="https://github.com/nyferin" target="_blank" rel="me noopener noreferrer">
+            <span class="account-name">GitHub</span>
+            <span class="account-handle">github.com/nyferin</span>
+          </a>
+        </li>
+        <li>
+          <a class="account" href="https://social.gnuweeb.org/@nyferin" target="_blank" rel="me noopener noreferrer">
+            <span class="account-name">Mastodon</span>
+            <span class="account-handle">social.gnuweeb.org/@nyferin</span>
+          </a>
+        </li>
+      </ul>
+      <p class="section-note">Both accounts link back to this page (rel=me).</p>
     </section>
 
     <section class="section" aria-labelledby="contact-heading">
-      <div class="section-head">
-        <h2 id="contact-heading" class="section-label">CONTACT &amp; SECURITY</h2>
-        <span class="section-rule" aria-hidden="true"></span>
+      <h2 id="contact-heading" class="section-title">Contact and PGP</h2>
+
+      <div class="email-row">
+        <a class="email-link" href="mailto:nyferin@proton.me">nyferin@proton.me</a>
+        <button type="button" class="pill-btn pill-btn--small" data-copy="nyferin@proton.me" data-copy-toast="Email copied" aria-label="Copy email address nyferin@proton.me">Copy</button>
       </div>
 
-      <div class="link-list">
-        <div class="contact-card">
-          <a class="contact-card-link" href="mailto:nyferin@proton.me">
-            <div class="link-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-                <rect x="3" y="5" width="18" height="14"></rect>
-                <path d="m3 7 9 6 9-6"></path>
-              </svg>
-            </div>
-            <div class="link-content">
-              <div class="link-title-row">
-                <span class="link-title">Email</span>
-                <span class="verified-tag">PROTON</span>
-              </div>
-              <span class="link-handle">nyferin@proton.me</span>
-            </div>
-          </a>
-          <button
-            type="button"
-            class="card-copy-btn"
-            data-copy="nyferin@proton.me"
-            data-copy-toast="EMAIL COPIED TO CLIPBOARD"
-            aria-label="Copy email address nyferin@proton.me"
-            title="Copy email"
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11"></rect>
-              <path d="M5 15H4V4h11v1"></path>
-            </svg>
-            <span>COPY</span>
-          </button>
-        </div>
-
-        <div class="security-card">
-          <div class="security-head">
-            <div class="link-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-                <circle cx="8" cy="15" r="4"></circle>
-                <path d="m11 12 9-9"></path>
-                <path d="m16 7 3 3"></path>
-                <path d="m19 4 2 2"></path>
-              </svg>
-            </div>
-            <div class="link-content">
-              <div class="link-title-row">
-                <span class="link-title">PGP Public Key</span>
-                <span class="verified-tag">ED25519</span>
-              </div>
-              <span class="link-handle">ed25519 [SC] · cv25519 [E] · 2026-11-22</span>
-            </div>
-          </div>
-
-          <div class="pgp-fingerprint-box">
-            <div class="pgp-fingerprint-meta">
-              <span>FINGERPRINT</span>
-              <span>KEY ID 58CC856762718469</span>
-            </div>
-            <code class="pgp-fingerprint">
-              <span>4206 78CC BE4A 86D1 EDE1</span>
-              <span>FD8E 58CC 8567 6271 8469</span>
-            </code>
-          </div>
-
-          <div class="pgp-uids">
-            <div class="pgp-uid">
-              <span class="pgp-uid-tag">UID</span>
-              <span class="pgp-uid-value">Anthony Febrian Aria Sena &lt;nyferin@proton.me&gt;</span>
-            </div>
-            <div class="pgp-uid">
-              <span class="pgp-uid-tag">UID</span>
-              <span class="pgp-uid-value">Anthony Febrian Aria Sena &lt;nyferin@gnuweeb.org&gt;</span>
-            </div>
-          </div>
-
-          <div class="pgp-actions">
-            <button
-              type="button"
-              class="action-btn pgp-action-btn"
-              data-copy="420678CCBE4A86D1EDE1FD8E58CC856762718469"
-              data-copy-toast="FINGERPRINT COPIED"
-              aria-label="Copy PGP fingerprint"
-            >
-              <span>COPY FPR</span>
-            </button>
-            <button type="button" class="action-btn pgp-action-btn" data-open-pgp>
-              <span>VIEW KEY</span>
-            </button>
-            <a class="action-btn pgp-action-btn" href="./pgp.asc" download="nyferin-pgp.asc">
-              <span>PGP.ASC</span>
-            </a>
-          </div>
+      <div class="pgp">
+        <h3 class="pgp-title">PGP key</h3>
+        <code class="pgp-fingerprint" aria-label="PGP fingerprint">
+          <span>4206 78CC BE4A 86D1 EDE1</span>
+          <span>FD8E 58CC 8567 6271 8469</span>
+        </code>
+        <dl class="pgp-facts">
+          <dt>Key ID</dt><dd><code>58CC856762718469</code></dd>
+          <dt>Algorithm</dt><dd>ed25519 (sign and certify), cv25519 (encrypt)</dd>
+          <dt>Created</dt><dd>2026-11-22</dd>
+          <dt>User IDs</dt><dd>Anthony Febrian Aria Sena &lt;nyferin@proton.me&gt;<br>Anthony Febrian Aria Sena &lt;nyferin@gnuweeb.org&gt;</dd>
+        </dl>
+        <div class="button-row">
+          <button type="button" class="pill-btn" data-copy="420678CCBE4A86D1EDE1FD8E58CC856762718469" data-copy-toast="Fingerprint copied" aria-label="Copy PGP fingerprint">Copy fingerprint</button>
+          <button type="button" class="pill-btn" data-open-pgp>View key</button>
+          <a class="pill-btn" href="./pgp.asc" download="nyferin-pgp.asc">Download key</a>
         </div>
       </div>
     </section>
 
-    <div class="actions-row">
-      <button type="button" class="action-btn" id="share-btn">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <path d="m8.59 13.51 6.83 3.98"></path>
-          <path d="m15.41 6.51-6.82 3.98"></path>
-        </svg>
-        <span>SHARE PROFILE</span>
-      </button>
-
-      <button type="button" class="action-btn" data-open-qr>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-          <path d="M14 14h3v3h-3z"></path>
-          <path d="M18 14h3"></path>
-          <path d="M14 21h3"></path>
-          <path d="M18 18h3v3h-3z"></path>
-        </svg>
-        <span>QR CODE</span>
-      </button>
+    <div class="button-row">
+      <button type="button" class="pill-btn pill-btn--primary" id="share-btn">Share profile</button>
+      <button type="button" class="pill-btn" data-open-qr>QR code</button>
     </div>
   </main>
 
@@ -530,7 +317,6 @@
     <div class="qr-dialog-card">
       <div class="qr-dialog-header">
         <div>
-          <span class="qr-dialog-kicker">QR // ACCESS</span>
           <h2 id="qr-dialog-title" class="qr-dialog-title">Nyferin</h2>
           <p class="qr-dialog-url">https://nyferin.my.id</p>
         </div>
@@ -553,8 +339,8 @@
       </div>
 
       <div class="qr-dialog-actions">
-        <button type="button" class="action-btn action-btn--primary" id="copy-url-btn">COPY URL</button>
-        <button type="button" class="action-btn" id="close-qr-btn">CLOSE</button>
+        <button type="button" class="pill-btn pill-btn--primary" id="copy-url-btn">Copy URL</button>
+        <button type="button" class="pill-btn" id="close-qr-btn">Close</button>
       </div>
     </div>
   </dialog>
@@ -563,7 +349,6 @@
     <div class="qr-dialog-card pgp-dialog-card">
       <div class="qr-dialog-header">
         <div>
-          <span class="qr-dialog-kicker">PGP // PUBLIC KEY BLOCK</span>
           <h2 id="pgp-dialog-title" class="qr-dialog-title">Anthony Febrian Aria Sena</h2>
           <p class="qr-dialog-url">4206 78CC BE4A 86D1 EDE1 FD8E 58CC 8567 6271 8469</p>
         </div>
@@ -577,15 +362,7 @@
 
       <div class="pgp-import-bar">
         <code class="pgp-import-cmd">curl -fsSL https://nyferin.my.id/pgp.asc | gpg --import</code>
-        <button
-          type="button"
-          class="card-copy-btn pgp-import-copy"
-          data-copy="curl -fsSL https://nyferin.my.id/pgp.asc | gpg --import"
-          data-copy-toast="IMPORT COMMAND COPIED"
-          aria-label="Copy GPG import command"
-        >
-          <span>COPY</span>
-        </button>
+        <button type="button" class="pill-btn pill-btn--small" data-copy="curl -fsSL https://nyferin.my.id/pgp.asc | gpg --import" data-copy-toast="Import command copied" aria-label="Copy GPG import command">Copy</button>
       </div>
 
       <pre id="pgp-key-block" class="pgp-key-block" tabindex="0">-----BEGIN PGP PUBLIC KEY BLOCK-----
@@ -608,8 +385,8 @@ eYMM
 -----END PGP PUBLIC KEY BLOCK-----</pre>
 
       <div class="qr-dialog-actions">
-        <button type="button" class="action-btn action-btn--primary" id="copy-pgp-btn">COPY KEY</button>
-        <button type="button" class="action-btn" id="close-pgp-btn">CLOSE</button>
+        <button type="button" class="pill-btn pill-btn--primary" id="copy-pgp-btn">Copy key</button>
+        <button type="button" class="pill-btn" id="close-pgp-btn">Close</button>
       </div>
     </div>
   </dialog>
