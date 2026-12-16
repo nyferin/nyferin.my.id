@@ -114,17 +114,19 @@ body {
 }
 
 /* Mobile parallax: on screen, the face moves up at 10% of the scroll speed for the whole page.
-   The collapse term cancels the banner's own upward movement while it shrinks. */
+   The collapse term cancels the banner's own upward movement while it shrinks.
+   max() stops the face before the 1.6 zoom runs out of image at the bottom (0.204 of the banner height). */
 @media (max-width: 1099.98px) and (prefers-reduced-motion: no-preference) {
   .hare img {
-    transform: translateY(calc(var(--hare-p) * (var(--hare-h) - var(--hare-strip)) - var(--hare-s) * 200px - 0.12 * var(--hare-h))) scale(var(--hare-zoom, 1.6));
+    transform: translateY(max(calc(var(--hare-p) * (var(--hare-h) - var(--hare-strip)) - var(--hare-s) * 200px - 0.2 * var(--hare-h)), -0.2 * var(--hare-h))) scale(var(--hare-zoom, 1.6));
   }
 }
 
-/* Desktop parallax: the face moves up 12vh over the full page scroll. The 1.25 zoom leaves enough overflow above and below. */
+/* Desktop parallax: the face moves from +3vh to -9vh over the full page scroll.
+   The 1.25 zoom leaves 9.5vh of image below the panel, so -9vh is the lowest safe end. */
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
   .hare img {
-    transform: translateY(calc((0.5 - var(--hare-p)) * 12vh)) scale(var(--hare-zoom, 1.25));
+    transform: translateY(calc((0.25 - var(--hare-p)) * 12vh)) scale(var(--hare-zoom, 1.25));
   }
 }
 
