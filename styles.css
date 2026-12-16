@@ -51,7 +51,14 @@ body {
   color: var(--on-halo);
 }
 
+/* --hare-p: banner collapse progress. --hare-s: scroll progress over the first 2000px. */
 @property --hare-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hare-s {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
@@ -60,7 +67,7 @@ body {
 /* Mobile: the banner sticks when only its bottom strip is left on screen */
 .hare {
   --hare-h: min(44vh, 420px);
-  --hare-strip: 140px;
+  --hare-strip: 240px;
   position: sticky;
   top: calc(var(--hare-strip) - var(--hare-h));
   z-index: 2;
@@ -82,14 +89,18 @@ body {
 
 @supports (animation-timeline: scroll()) {
   .hare {
-    animation: hare-collapse linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 calc(var(--hare-h) - var(--hare-strip));
+    animation: hare-collapse linear both, hare-scroll linear both;
+    animation-timeline: scroll(root), scroll(root);
+    animation-range: 0 calc(var(--hare-h) - var(--hare-strip)), 0 2000px;
   }
 }
 
 @keyframes hare-collapse {
   to { --hare-p: 1; }
+}
+
+@keyframes hare-scroll {
+  to { --hare-s: 1; }
 }
 
 .hare img {
@@ -102,10 +113,11 @@ body {
   transform-origin: 40% 66%;
 }
 
-/* Parallax: the face starts higher and moves at about 60% of the scroll speed, so the eyes end in the sticky strip */
+/* Mobile parallax: on screen, the face moves up at 10% of the scroll speed for the whole page.
+   The collapse term cancels the banner's own upward movement while it shrinks. */
 @media (max-width: 1099.98px) and (prefers-reduced-motion: no-preference) {
   .hare img {
-    transform: translateY(calc((var(--hare-p) * 0.25 - 0.15) * var(--hare-h))) scale(var(--hare-zoom, 1.6));
+    transform: translateY(calc(var(--hare-p) * (var(--hare-h) - var(--hare-strip)) - var(--hare-s) * 200px - 0.12 * var(--hare-h))) scale(var(--hare-zoom, 1.6));
   }
 }
 

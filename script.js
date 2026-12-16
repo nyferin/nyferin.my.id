@@ -137,6 +137,8 @@
         : document.documentElement.scrollHeight - window.innerHeight;
       const p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
       hare.style.setProperty('--hare-p', String(p));
+      // Same 2000px range as the hare-scroll animation in styles.css
+      hare.style.setProperty('--hare-s', String(Math.min(1, Math.max(0, window.scrollY / 2000))));
     };
 
     const requestUpdate = () => {
