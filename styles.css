@@ -359,26 +359,29 @@ body {
 .obviate-emblem {
   position: relative;
   z-index: 1;
+  display: block;
 }
 
-.obviate-orbits {
-  transform-origin: 60px 60px;
-  animation: slow-orbit 28s linear infinite;
+.obviate-emblem .beat-anim-core path {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: none;
 }
 
-@keyframes slow-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.obviate-emblem #orbit path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+.obviate-emblem #orbit circle {
+  fill: var(--text-primary);
+  stroke: none;
 }
 
 .obviate-preview-tag {
   position: absolute;
   left: 10px;
   bottom: 8px;
+  z-index: 2;
   font-family: var(--font-mono);
   font-size: 0.625rem;
   font-weight: 500;
@@ -940,10 +943,6 @@ dialog.pgp-dialog {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .obviate-orbits {
-    animation: none;
   }
 
   .corner-tl,

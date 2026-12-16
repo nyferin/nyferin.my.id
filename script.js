@@ -116,6 +116,12 @@
     copyUrlBtn.addEventListener('click', copyProfileUrl);
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const obviateEmblem = document.querySelector('.obviate-emblem');
+  if (reducedMotion && obviateEmblem && typeof obviateEmblem.pauseAnimations === 'function') {
+    obviateEmblem.pauseAnimations();
+  }
+
   // 4x4 Bayer Ordered-Dither Atmospheric Sky (inspired by obviate.my.id)
   const canvas = document.getElementById('dither-bg');
   if (canvas) {
@@ -143,7 +149,6 @@
       let time = 0;
       let rafId = null;
       let lastFrame = 0;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function resizeCanvas() {
         const scale = 4;
